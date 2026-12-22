@@ -12,8 +12,14 @@
 
 set -uo pipefail
 
-BB="${BB:-/Users/keith/code/BuildBox/bb}"
-MATRIX="${MATRIX:-/Users/keith/code/buildbox-matrix}"
+# Where buildbox is, and where this matrix is.
+#
+# Both are worked out from where this script is, so that the matrix
+# runs from a clone and not only from one machine. BB points at it
+# when it is not on the PATH.
+matrix_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
+BB="${BB:-$(command -v bb 2>/dev/null || echo "${matrix_dir}/../buildbox/bb")}"
+MATRIX="${MATRIX:-$matrix_dir}"
 RESULTS="${RESULTS:-/Users/keith/code/buildbox-matrix/RESULTS.md}"
 HOST="${HOST:-amd64.large.hetzner}"
 
