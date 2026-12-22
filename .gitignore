@@ -1,0 +1,14 @@
+# The build's own output.
+_out/
+result
+.build.status
+_build.log
+*.o
+
+# The artefacts the builds produce.
+hello-c
+hello-cpp
+hello-go
+hello_nim
+target/
+dist/
